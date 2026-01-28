@@ -1,0 +1,51 @@
+<div class="heading__section">
+  <h2 class="section-title">All Listings</h2>
+  @if (isPreview && isLoggedIn) {
+    <a class="common__btn common__btn--green" routerLink="/apartment/add">
+      + Add Apartment
+    </a>
+  }
+</div>
+
+
+<div class="cards">
+
+  <!-- Case: Not logged in → show only 3 -->
+  @if (!isLoggedIn || !isPreview) {
+    @for (apt of apartmentsArray.slice(0, 3); track apt) {
+      <div class="card__items">
+        <figure>
+          <img [src]="apt.image" alt="{{ apt.title }}">
+        </figure>
+        <figcaption>
+          <h3>{{ apt.title }}</h3>
+          <p>{{ apt.description }}</p>
+          <div class="card__item--action">
+            <button class="common__btn" routerLink="/apartment/detail">View Details</button>
+            <button class="common__btn common__btn--green">Mark as Favorite</button>
+          </div>
+        </figcaption>
+      </div>
+    }
+  }
+
+  <!-- Case: Logged in → show all -->
+  @if (isLoggedIn && isPreview) {
+    @for (apt of apartmentsArray; track apt) {
+      <div class="card__items">
+        <figure>
+          <img [src]="apt.image" alt="{{ apt.title }}">
+        </figure>
+        <figcaption>
+          <h3>{{ apt.title }}</h3>
+          <p>{{ apt.description }}</p>
+          <div class="card__item--action">
+            <button class="common__btn" routerLink="/apartment/detail">View Details</button>
+            <button class="common__btn common__btn--green">Mark as Favorite</button>
+          </div>
+        </figcaption>
+      </div>
+    }
+  }
+
+</div>

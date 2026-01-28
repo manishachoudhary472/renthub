@@ -1,0 +1,13 @@
+<ul class="menu__bar">
+    <!-- Show only when NOT logged in -->
+  <ng-container *ngIf="!authService.isLoggedIn()">
+    <li><a routerLink="/auth/login">Login</a></li>
+    <li><a routerLink="/auth/register">Register</a></li>
+  </ng-container>
+
+  <!-- Show only when logged in -->
+  <ng-container *ngIf="authService.isLoggedIn()">
+    <li><a routerLink="/profile">Profile</a></li>
+    <li><a href="javascript:void(0)" (click)="logout()">Logout</a></li>
+  </ng-container>
+</ul>

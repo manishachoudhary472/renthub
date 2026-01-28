@@ -1,0 +1,9 @@
+header{
+    background-color: aliceblue;padding: 1rem 0;
+}
+.navigation_bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand__logo{cursor: pointer;}

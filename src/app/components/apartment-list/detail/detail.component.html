@@ -1,0 +1,35 @@
+<div class="apartment-detail">
+<a routerLink="/apartment/list" class="common__btn--link">Back to list</a>
+
+  <img [src]="apartment.image" alt="{{ apartment.title }}" class="apartment-img">
+
+  <h2>{{ apartment.title }}</h2>
+  <p>{{apartment.apartmentName}}</p>
+  <p><strong>Price:</strong> {{ apartment.expectedRent  }}  / {{apartment.priceMode}}</p>
+  <p><strong>Square Feet:</strong> {{ apartment.squareFeet }} / {{apartment.furnished == true ? 'Fully Furnished' : 'Semi-Furnished'}}</p>
+  <p><strong>Location:</strong> {{ apartment.location }}</p>
+  <p><strong>Lease Type:</strong> {{apartment.leaseType}}</p>
+  <p>{{ apartment.description }}</p>
+
+  <hr>
+
+  <div class="comments-section">
+  <h3>Comments</h3>
+
+  @for(comment of comments; track comment) {
+    <div class="comment">
+      <label>User {{ $index + 1 }}</label>
+      <p>{{ comment }}</p>
+    </div>
+  }
+ <form (submit)="addComment(newComment); $event.preventDefault()">
+    <label for="new-comment">Leave a Comment</label>
+    <div class="comment-input-container">
+        <input type="text" id="new-comment" #newComment placeholder="Leave a comment..." />
+        <button type="submit" class="common__btn common__btn--green">Submit</button>
+    </div>
+</form>
+
+</div>
+
+</div>

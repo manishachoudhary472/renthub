@@ -1,0 +1,63 @@
+<div class="slider__section">
+  <ngb-carousel>
+    <ng-template ngbSlide>
+      <div class="slide-grid">
+        <!-- Left: Image -->
+        <div class="picsum-img-wrapper">
+          <img src="./bedroom.jpg" alt="Random first slide" />
+        </div>
+
+        <!-- Right: Text -->
+        <div class="slider__content">
+          <div class="card__items">
+            <figcaption>
+              <h3>Featured Listings</h3>
+              <p>
+                Spacious 2BHK apartment (1100 sq. ft) in a well-maintained gated
+                society, just 5 minutes from the metro station. Semi-furnished
+                with modular kitchen and wardrobes. Ideal for small families or
+                working professionals.
+              </p>
+              <div class="card__item--action">
+                <button class="common__btn" routerLink="/apartment/detail">
+                  View Details
+                </button>
+                <button class="common__btn common__btn--green">
+                  Mark as Favorite
+                </button>
+              </div>
+            </figcaption>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template ngbSlide>
+      <div class="slide-grid">
+        <div class="picsum-img-wrapper">
+          <img src="./kitchen.jpg" alt="Random second slide" />
+        </div>
+
+        <div class="slider__content">
+          <div class="card__items">
+            <figcaption>
+              <h3>Featured Listings</h3>
+              <p>
+                Spacious 2BHK apartment (1100 sq. ft) in a well-maintained gated
+                society, just 5 minutes from the metro station. Semi-furnished
+                with modular kitchen and wardrobes. Ideal for small families or
+                working professionals.
+              </p>
+              <div class="card__item--action">
+                <button class="common__btn" (click)="goToDetail($event)">View Details</button>
+                <button class="common__btn common__btn--green">
+                  Mark as Favorite
+                </button>
+              </div>
+            </figcaption>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ngb-carousel>
+</div>

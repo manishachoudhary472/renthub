@@ -1,0 +1,37 @@
+<div class="form-container">
+    <figure class="brand__logo brand__logo--center" routerLink="/">
+        <img src="./logo.png" alt="logo">
+    </figure>
+    <div class="container">
+        <form  class="form-container__form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <h2 class="form__heading">Login</h2>
+            <!-- Email -->
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" formControlName="email" class="form-control"/>
+                    <div class="error" *ngIf="submitted && loginForm.get('email')?.errors">
+                        <small *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</small>
+                        <small *ngIf="loginForm.get('email')?.errors?.['email']">Enter a valid email</small>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" formControlName="password" class="form-control"/>
+                    <div class="error" *ngIf="submitted && loginForm.get('password')?.errors">
+                        <small *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</small>
+                        <small *ngIf="loginForm.get('password')?.errors?.['minlength']">
+                        Password must be at least 6 characters
+                        </small>
+                    </div>
+                </div>
+            <!-- Submit -->
+            <button type="submit" class="common__btn common__btn--green">Login</button>
+            <div class="for__signup align-center">
+                <h3>Or</h3>
+                <p><a href="javascript:void(0);" class="common__link " routerLink="/auth/register">Create Account</a></p>
+            </div>
+        </form>
+    </div>
+</div>

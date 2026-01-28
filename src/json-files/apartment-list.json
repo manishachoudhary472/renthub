@@ -1,0 +1,132 @@
+{
+  "data": {
+    "apartmentsData": [
+      {
+        "title": "Spacious apartment",
+        "description": "Spacious 2BHK apartment (1100 sq. ft) in a well-maintained gated society, just 5 minutes from the metro station. Semi-furnished with modular kitchen and wardrobes. Ideal for small families or working professionals.",
+        "apartmentName": "Greenwood Residency",
+        "isShared": false,
+        "location": "Sector 21, Noida",
+        "squareFeet": 1100,
+        "leaseType": "Long term",
+        "expectedRent": 18000,
+        "negotiable": true,
+        "priceMode": "Per Month",
+        "furnished": true,
+        "amenities": [
+          "Gym/Fitness Center",
+          "Car Park",
+          "Water Heater",
+          "Elevator",
+          "Club House"
+        ],
+        "image": "./building.jpg"
+      },
+      {
+        "title": "Modern building",
+        "description": "Bright and airy 3BHK apartment located on the 5th floor of a modern building. Features include a modular kitchen, 2 balconies with park view, and vitrified flooring. Pet-friendly and perfect for families.",
+        "apartmentName": "Skyline Towers",
+        "isShared": false,
+        "location": "Powai, Mumbai",
+        "squareFeet": 1500,
+        "leaseType": "Both",
+        "expectedRent": 30000,
+        "negotiable": false,
+        "priceMode": "Per Month",
+        "furnished": true,
+        "amenities": [
+          "Gym/Fitness Center",
+          "Swimming Pool",
+          "Visitors Parking",
+          "Power Backup",
+          "Plant Security System",
+          "Club House"
+        ],
+        "image": "./building1.jpg"
+      },
+      {
+        "title": "Cozy furnished apartment",
+        "description": "Fully furnished 2BHK apartment in a peaceful locality. Comes with modular kitchen, sofa set, dining table, and wardrobes. Perfect for working professionals.",
+        "apartmentName": "Sunrise Apartments",
+        "isShared": true,
+        "location": "Kormangala, Bangalore",
+        "squareFeet": 950,
+        "leaseType": "Short term",
+        "expectedRent": 22000,
+        "negotiable": true,
+        "priceMode": "Per Month",
+        "furnished": true,
+        "amenities": [
+          "Laundry Service",
+          "Car Park",
+          "Elevator",
+          "Private Lawn"
+        ],
+        "image": "./drawing-room.jpg"
+      },
+      {
+        "title": "Luxury 3BHK",
+        "description": "Spacious luxury apartment with Italian flooring and premium interiors. Ideal for families looking for comfort and convenience.",
+        "apartmentName": "Palm Heights",
+        "isShared": false,
+        "location": "Whitefield, Bangalore",
+        "squareFeet": 1750,
+        "leaseType": "Long term",
+        "expectedRent": 45000,
+        "negotiable": false,
+        "priceMode": "Per Month",
+        "furnished": true,
+        "amenities": [
+          "Gym/Fitness Center",
+          "Swimming Pool",
+          "Visitors Parking",
+          "Club House",
+          "Elevator",
+          "Power Backup",
+          "Plant Security System"
+        ],
+        "image": "./kitchen.jpg"
+      },
+      {
+        "title": "Affordable 2BHK",
+        "description": "Budget-friendly 2BHK in a safe neighborhood. Close to schools and markets.",
+        "apartmentName": "Lakeview Residency",
+        "isShared": true,
+        "location": "Rohini, Delhi",
+        "squareFeet": 900,
+        "leaseType": "Long term",
+        "expectedRent": 12000,
+        "negotiable": true,
+        "priceMode": "Per Month",
+        "furnished": false,
+        "amenities": [
+          "Garbage Disposal",
+          "Visitors Parking"
+        ],
+        "image": "./bedroom.jpg"
+      },
+      {
+        "title": "Modern lifestyle apartment",
+        "description": "Stylish 2BHK apartment designed for modern living. Close to IT parks and business hubs.",
+        "apartmentName": "TechCity Homes",
+        "isShared": false,
+        "location": "Hitech City, Hyderabad",
+        "squareFeet": 1250,
+        "leaseType": "Both",
+        "expectedRent": 25000,
+        "negotiable": false,
+        "priceMode": "Per Month",
+        "furnished": true,
+        "amenities": [
+          "Gym/Fitness Center",
+          "Swimming Pool",
+          "Laundry Service",
+          "Car Park",
+          "Power Backup",
+          "Elevator"
+        ],
+        "image": "./living-room.jpg"
+      }
+    ]
+  }
+}

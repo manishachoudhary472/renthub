@@ -1,0 +1,147 @@
+<div class="create__update--view">
+  <h2>Create Post</h2>
+  <form [formGroup]="apartmentForm"  class="apartment-form" novalidate>
+    <!-- Apartment Info -->
+    <div class="form-section">
+      <h3>Choose your Apartment/Building</h3>
+      <div class="grid-two-columns">
+        <div class="form-group">
+          <label for="apartmentBuilding">Choose your Apartment/Building</label>
+          <input id="apartmentBuilding" type="text" class="form-control" formControlName="apartmentBuilding" placeholder="Select an option" />
+          <div class="error" *ngIf="apartmentForm.get('apartmentBuilding')?.touched && apartmentForm.get('apartmentBuilding')?.invalid">
+            Apartment building is required.
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="apartmentName">Enter the name of your</label>
+          <input id="apartmentName" type="text" class="form-control" formControlName="apartmentName" placeholder="Enter the name of your apartment" />
+          <div class="error" *ngIf="apartmentForm.get('apartmentName')?.touched && apartmentForm.get('apartmentName')?.invalid">
+            Apartment name is required.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Property -->
+    <div class="form-section">
+      <h3>Is this a shared property?</h3>
+      <div class="form-group radio-group">
+        <label><input type="radio" value="yes" formControlName="sharedProperty" /> Yes</label>
+        <label><input type="radio" value="no" formControlName="sharedProperty" /> No</label>
+      </div>
+    </div>
+
+    <!-- Property Location -->
+    <div class="form-section">
+      <h3>Property Location</h3>
+      <div class="form-group">
+        <label for="location">Street Address</label>
+        <input id="location" type="text" class="form-control" formControlName="location" placeholder="Enter street address" />
+        <div class="error" *ngIf="apartmentForm.get('location')?.touched && apartmentForm.get('location')?.invalid">
+          Street address is required.
+        </div>
+      </div>
+    </div>
+
+    <!-- Property Details -->
+    <div class="form-section">
+      <h3>Property Details</h3>
+      <div class="grid-two-columns">
+        <div class="form-group">
+          <label for="squareFeet">Square Feet</label>
+          <input id="squareFeet" type="number" class="form-control" formControlName="squareFeet" placeholder="Enter area in square feet" />
+          <div class="error" *ngIf="apartmentForm.get('squareFeet')?.touched && apartmentForm.get('squareFeet')?.invalid">
+            Minimum area should be 100 sq. ft.
+          </div>
+        </div>
+        <div class="form-group vertical radio-group">
+          <label>Stay / Lease type</label>
+          <label><input type="radio" value="long" formControlName="leaseType" /> Long term (6+ months)</label>
+          <label><input type="radio" value="short" formControlName="leaseType" /> Short term</label>
+          <label><input type="radio" value="both" formControlName="leaseType" /> Both</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expected Rent -->
+    <div class="form-section">
+      <h3>Expected Rent</h3>
+      <div class="grid-two-columns">
+        <div class="form-group">
+          <label for="expectedRent">Expected Rent</label>
+          <input id="expectedRent" type="number" class="form-control" formControlName="expectedRent" placeholder="Enter expected rent" />
+          <div class="error" *ngIf="apartmentForm.get('expectedRent')?.touched && apartmentForm.get('expectedRent')?.invalid">
+            Expected rent is required.
+          </div>
+        </div>
+        <div class="form-group vertical radio-group">
+          <label>Price Mode</label>
+          <label><input type="radio" value="perMonth" formControlName="priceMode" /> Per Month</label>
+          <label><input type="radio" value="utilities" formControlName="priceMode" /> Utilities included in rent</label>
+        </div>
+        <div class="form-group vertical radio-group">
+          <label><input type="checkbox" formControlName="negotiable" /> Negotiable</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Furnished -->
+    <div class="form-section">
+      <h3>Is the room/apartment furnished?</h3>
+      <div class="form-group radio-group">
+        <label><input type="radio" value="yes" formControlName="furnished" /> Yes</label>
+        <label><input type="radio" value="no" formControlName="furnished" /> No</label>
+      </div>
+    </div>
+
+    <!-- Amenities -->
+    <div class="form-section">
+      <h3>Amenities included</h3>
+      <div class="form-group">
+        <div class="amenities-grid" formGroupName="amenities">
+          <div *ngFor="let amenity of amenitiesList">
+            <label>
+              <input type="checkbox" [formControlName]="amenity" />
+              {{ amenity }}
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-section">
+      <h3>Description</h3>
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" type="text" class="form-control" formControlName="title" placeholder="Enter your AD title" />
+        <div class="error" *ngIf="apartmentForm.get('title')?.touched && apartmentForm.get('title')?.invalid">
+          Title is required (max 100 chars).
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description" class="form-control" placeholder="Enter a detailed description within 1400 characters"></textarea>
+        <div class="error" *ngIf="apartmentForm.get('description')?.touched && apartmentForm.get('description')?.invalid">
+          Description is required (max 1400 chars).
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-group">
+      <button type="button" (click)="openModal(previewModal)" class="common__btn common__btn--green">
+  Preview
+</button>
+      <!-- <button type="submit" class="common__btn common__btn--green" (click)="openModal()">Create Post</button> -->
+    </div>
+
+  </form>
+</div>
+
+<!-- popup -->
+<app-preview-screen
+  #previewModal
+  [formData]="apartmentForm.value" [selectedAmenities]="getSelectedAmenities()"
+  (submit)="onSubmit()">
+</app-preview-screen>

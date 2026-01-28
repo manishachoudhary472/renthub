@@ -1,5 +1,7 @@
 # Renthub
 
+Renthub is a rental listing web application built with Angular 19.
+The application allows users to create, update, preview, and list apartments. It also includes authentication with route guards, form validation, and modularized components for better maintainability.
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.13.
 
 ## Development server
@@ -36,23 +38,40 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+## Features
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+`Authentication for Login`
 
-```bash
-ng test
-```
+Local login with email & password (no external API).
+AuthGuard to protect restricted routes.
+Login data persisted in localStorage.
 
-## Running end-to-end tests
+`Apartments Management`
 
-For end-to-end (e2e) testing, run:
+Create, update, preview.
+Validation on all forms (Reactive Forms).
+Amenities selection and rent details with conditions.
+Preview modal before posting.
 
-```bash
-ng e2e
-```
+`Bonus`
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Bonus: additional UI improvements for a clean look.
+
+`Routing`
+
+Modular routing setup with lazy-loaded modules.
+Guarded routes for authenticated users.
+
+`Code Organization`
+
+Feature modules (apartment, auth, home, etc.).
+Shared and reusable components.
+Services for data and authentication handling.
+
+## Credentials for Demo
+
+email: manisha@gmail.com
+password: Manisha123
 
 ## Additional Resources
 
