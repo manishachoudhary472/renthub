@@ -1,8 +1,8 @@
 # Renthub
 
-Renthub is a rental listing web application built with Angular 19.
-The application allows users to create, update, preview, and list apartments. It also includes authentication with route guards, form validation, and modularized components for better maintainability.
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.13.
+## Overview
+
+Renthub is a rental listing web application built with **Angular 19** that allows users to create, update, preview, and manage apartment listings. The application includes authentication with route guards, reactive form validation, modular feature-based architecture, and a clean, user-friendly UI. It demonstrates real-world Angular concepts such as lazy-loaded modules, shared components, and service-based data handling.
 
 ## Development server
 
